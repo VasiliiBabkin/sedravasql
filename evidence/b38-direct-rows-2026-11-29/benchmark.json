@@ -1,0 +1,114 @@
+{
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "cpu_count": 2,
+  "loadavg": [
+    0.86474609375,
+    0.47265625,
+    0.33154296875
+  ],
+  "binary_sha256": "87fa813cd911c53922b0685faaf5c2f3a6d07cd50f15d98bbb4e0db173bc32a6",
+  "warm_cache_possible": true,
+  "results": [
+    {
+      "rows": 100000,
+      "payload_bytes": 768,
+      "sha256": "1565ee7c9d3a2e739993519a2430738510fe32d70f7f58e5a973a445797491a3",
+      "build": {
+        "output": "build count=100000 bytes=106681920 elapsed_ms=1650.685",
+        "peak_rss_kib": 11776,
+        "count": 100000,
+        "bytes": 106681920,
+        "elapsed_ms": 1650.685
+      },
+      "reads": [
+        {
+          "output": "read count=100000 bytes=106681920 open_ms=1076.341 point_median_us=130.303 point_p95_us=193.799 slots_read=18408 logical_bytes_read=7256256 queries=1026",
+          "peak_rss_kib": 11648,
+          "count": 100000,
+          "bytes": 106681920,
+          "open_ms": 1076.341,
+          "point_median_us": 130.303,
+          "point_p95_us": 193.799,
+          "slots_read": 18408,
+          "logical_bytes_read": 7256256,
+          "queries": 1026
+        },
+        {
+          "output": "read count=100000 bytes=106681920 open_ms=1111.962 point_median_us=127.456 point_p95_us=182.674 slots_read=18408 logical_bytes_read=7256256 queries=1026",
+          "peak_rss_kib": 11648,
+          "count": 100000,
+          "bytes": 106681920,
+          "open_ms": 1111.962,
+          "point_median_us": 127.456,
+          "point_p95_us": 182.674,
+          "slots_read": 18408,
+          "logical_bytes_read": 7256256,
+          "queries": 1026
+        },
+        {
+          "output": "read count=100000 bytes=106681920 open_ms=1056.886 point_median_us=134.440 point_p95_us=204.604 slots_read=18408 logical_bytes_read=7256256 queries=1026",
+          "peak_rss_kib": 11776,
+          "count": 100000,
+          "bytes": 106681920,
+          "open_ms": 1056.886,
+          "point_median_us": 134.44,
+          "point_p95_us": 204.604,
+          "slots_read": 18408,
+          "logical_bytes_read": 7256256,
+          "queries": 1026
+        }
+      ]
+    },
+    {
+      "rows": 1000000,
+      "payload_bytes": 768,
+      "sha256": "02af442c80ab86da3df68775954fbdb30d3b559f2a783673181c9f7158f19d93",
+      "build": {
+        "output": "build count=1000000 bytes=1066823232 elapsed_ms=13834.352",
+        "peak_rss_kib": 11648,
+        "count": 1000000,
+        "bytes": 1066823232,
+        "elapsed_ms": 13834.352
+      },
+      "reads": [
+        {
+          "output": "read count=1000000 bytes=1066823232 open_ms=12233.361 point_median_us=188.767 point_p95_us=270.617 slots_read=21756 logical_bytes_read=8413344 queries=1026",
+          "peak_rss_kib": 11648,
+          "count": 1000000,
+          "bytes": 1066823232,
+          "open_ms": 12233.361,
+          "point_median_us": 188.767,
+          "point_p95_us": 270.617,
+          "slots_read": 21756,
+          "logical_bytes_read": 8413344,
+          "queries": 1026
+        },
+        {
+          "output": "read count=1000000 bytes=1066823232 open_ms=11745.026 point_median_us=189.200 point_p95_us=261.907 slots_read=21756 logical_bytes_read=8413344 queries=1026",
+          "peak_rss_kib": 11648,
+          "count": 1000000,
+          "bytes": 1066823232,
+          "open_ms": 11745.026,
+          "point_median_us": 189.2,
+          "point_p95_us": 261.907,
+          "slots_read": 21756,
+          "logical_bytes_read": 8413344,
+          "queries": 1026
+        },
+        {
+          "output": "read count=1000000 bytes=1066823232 open_ms=11958.723 point_median_us=186.917 point_p95_us=256.844 slots_read=21756 logical_bytes_read=8413344 queries=1026",
+          "peak_rss_kib": 11648,
+          "count": 1000000,
+          "bytes": 1066823232,
+          "open_ms": 11958.723,
+          "point_median_us": 186.917,
+          "point_p95_us": 256.844,
+          "slots_read": 21756,
+          "logical_bytes_read": 8413344,
+          "queries": 1026
+        }
+      ]
+    }
+  ],
+  "repeat_build_1000_identical": true
+}

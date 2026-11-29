@@ -1,0 +1,64 @@
+{
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "cpu_count": 2,
+  "loadavg": [
+    0.95654296875,
+    0.6083984375,
+    0.3974609375
+  ],
+  "binary_sha256": "87fa813cd911c53922b0685faaf5c2f3a6d07cd50f15d98bbb4e0db173bc32a6",
+  "warm_cache_possible": true,
+  "results": [
+    {
+      "rows": 1000000,
+      "payload_bytes": 1024,
+      "sha256": "4e960e71c4d9f06164eac2142f6295cb1e63651cf7a450306a55d4beca4dae14",
+      "build": {
+        "output": "build count=1000000 bytes=1307764288 elapsed_ms=16828.420",
+        "peak_rss_kib": 11648,
+        "count": 1000000,
+        "bytes": 1307764288,
+        "elapsed_ms": 16828.42
+      },
+      "reads": [
+        {
+          "output": "read count=1000000 bytes=1307764288 open_ms=14030.391 point_median_us=217.048 point_p95_us=315.455 slots_read=21756 logical_bytes_read=8723104 queries=1026",
+          "peak_rss_kib": 11776,
+          "count": 1000000,
+          "bytes": 1307764288,
+          "open_ms": 14030.391,
+          "point_median_us": 217.048,
+          "point_p95_us": 315.455,
+          "slots_read": 21756,
+          "logical_bytes_read": 8723104,
+          "queries": 1026
+        },
+        {
+          "output": "read count=1000000 bytes=1307764288 open_ms=13624.051 point_median_us=214.540 point_p95_us=282.144 slots_read=21756 logical_bytes_read=8723104 queries=1026",
+          "peak_rss_kib": 11776,
+          "count": 1000000,
+          "bytes": 1307764288,
+          "open_ms": 13624.051,
+          "point_median_us": 214.54,
+          "point_p95_us": 282.144,
+          "slots_read": 21756,
+          "logical_bytes_read": 8723104,
+          "queries": 1026
+        },
+        {
+          "output": "read count=1000000 bytes=1307764288 open_ms=13699.045 point_median_us=225.240 point_p95_us=290.287 slots_read=21756 logical_bytes_read=8723104 queries=1026",
+          "peak_rss_kib": 11776,
+          "count": 1000000,
+          "bytes": 1307764288,
+          "open_ms": 13699.045,
+          "point_median_us": 225.24,
+          "point_p95_us": 290.287,
+          "slots_read": 21756,
+          "logical_bytes_read": 8723104,
+          "queries": 1026
+        }
+      ]
+    }
+  ],
+  "repeat_build_1000_identical": true
+}
