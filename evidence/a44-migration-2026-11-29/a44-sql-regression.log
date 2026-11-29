@@ -1,0 +1,232 @@
+   Compiling sedravasql-native-engine v0.0.2 (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql/native-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.06s
+     Running unittests src/lib.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/328350f23c0fad8c/out/sedravasql_native_engine-328350f23c0fad8c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/f79987a45e5881c0/out/sedravasql_native_preview-f79987a45e5881c0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/archive_b15b.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/1e39792f3d1e87f8/out/archive_b15b-1e39792f3d1e87f8)
+
+running 2 tests
+test archive_corruption_rejected_even_with_recomputed_outer_hash ... ok
+test archive_exact_restore_receipts_and_new_commit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+
+     Running tests/backup_copy.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/75d017694af842f9/out/backup_copy-75d017694af842f9)
+
+running 5 tests
+test deny_symlinks_hardlinks_and_public_paths ... ok
+test copy_clean_log_verifies_every_byte_and_preserves_receipts ... ok
+test fail_closed_on_lock_torn_or_corrupt_source ... ok
+test reject_oversized_source_before_copy_even_with_correct_hash ... ok
+test reject_stale_operator_hash_and_never_clobber_existing_output ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/index_b8.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/231165003b61f416/out/index_b8-231165003b61f416)
+
+running 4 tests
+test approval_existing_destination_and_foreign_input_fail_closed ... ok
+test empty_snapshot_gives_empty_valid_index ... ok
+test corrupt_truncated_and_trailing_bytes_are_rejected_on_lookup_and_verify ... ok
+test verified_index_is_deterministic_and_keeps_tombstone_revision ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/index_b9.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/761413789dd1db0d/out/index_b9-761413789dd1db0d)
+
+running 8 tests
+test detect_rename_and_inode_replacement_after_open ... ok
+test detect_mutation_after_open_without_full_rescan ... ok
+test one_full_open_then_bounded_random_seek_reads ... ok
+test page_cursor_binds_index_and_bounds_without_duplicates ... ok
+test range_is_half_open_sorted_and_bounded ... ok
+test range_rejects_invalid_bounds_and_changed_file_even_for_empty_result ... ok
+test sequential_range_uses_one_seek_and_interleaves_with_point_reads ... ok
+test unopened_invalid_format_remains_fail_closed ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.20s
+
+     Running tests/migration_a24.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/eb56b533f914dff4/out/migration_a24-eb56b533f914dff4)
+
+running 8 tests
+test lost_response_after_sync_is_recoverable ... ok
+test manifest_read_is_bounded_and_strict ... ok
+test applies_and_reopens_without_rewriting ... ok
+test prechecks_entire_plan_and_refuses_capacity_and_drift ... ok
+test refusal_is_atomic_per_version_and_repair_is_resumable ... ok
+test rehearsal_process_faults_preserve_source_and_use_private_scratch ... ok
+test unmanaged_catalog_is_not_silently_adopted ... ok
+test rehearsal_validates_all_steps_without_source_writes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/native_log.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/b154aa370cf9fa53/out/native_log-b154aa370cf9fa53)
+
+running 11 tests
+test b13_snapshot_order_tombstone_generation_and_receipts ... ok
+test b15_limits_exact_frame_boundary_replay_and_reopen ... ok
+test concurrent_handles_fail_closed_with_exclusive_lock ... ok
+test deletion_tombstone_prevents_aba_and_multikey_reopen_preserves_revision ... ok
+test fifty_commits_and_cas_replay_survive_reopen ... ok
+test incomplete_tail_fails_closed_without_autotruncation ... ok
+test independent_batch_atomic_restart_and_idempotency ... ok
+test native_batch_rejects_stale_or_duplicate_without_partial_effect ... ok
+test reject_public_parent_file_symlink_and_hardlink ... ok
+test tampered_checksum_and_header_fail_closed ... ok
+test b14_large_legacy_journal_replay_receipts_and_atomic_rejection ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.48s
+
+     Running tests/pager_b24.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/110550145e98d6c5/out/pager_b24-110550145e98d6c5)
+
+running 2 tests
+test full_table_and_corruption ... ok
+test atomic_pages_cache_and_reopen ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/pages_b21.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/b2f89291e8d9c72e/out/pages_b21-b2f89291e8d9c72e)
+
+running 2 tests
+test empty_tree_and_modified_handle ... ok
+test multi_level_tree_and_generation_guard ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.08s
+
+     Running tests/pages_b23.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/767f8e725fb1c8a7/out/pages_b23-767f8e725fb1c8a7)
+
+running 1 test
+test refresh_checked_generation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/recovery_copy.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/abebe3bad7207bfa/out/recovery_copy-abebe3bad7207bfa)
+
+running 4 tests
+test no_recovery_when_clean_or_locked_and_destination_never_overwritten ... ok
+test checksum_corruption_and_invalid_record_length_fail_closed ... ok
+test receipt_history_and_two_keys_survive_recovery ... ok
+test truncated_length_payload_and_checksum_copy_only_validated_prefix ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/restore_b4.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/e378f507d51cc8e5/out/restore_b4-e378f507d51cc8e5)
+
+running 5 tests
+test broken_and_forged_checksummed_snapshot_is_rejected ... ok
+test byte_identical_rebuild_and_idempotency_with_tombstones ... ok
+test wrong_sha_and_existing_targets_never_touch_preexisting_data ... ok
+test zero_commit_snapshot_restores_valid_empty_journal ... ok
+test restored_log_does_not_overwrite_old_log_and_copy_can_be_repeated_to_distinct_paths ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/snapshot_b3.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/58c35dc87f6f5989/out/snapshot_b3-58c35dc87f6f5989)
+
+running 5 tests
+test empty_log_has_zero_state_and_valid_file ... ok
+test no_overwrite_symlink_hardlink_or_public_output ... ok
+test materialization_has_sorted_keys_tombstones_and_receipts_and_is_deterministic ... ok
+test snapshot_detects_partial_or_corrupt_or_extended_content ... ok
+test source_lock_change_and_torn_frame_all_fail_closed_without_destination ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/sql_b16b.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/a9ca9ca40849df88/out/sql_b16b-a9ca9ca40849df88)
+
+running 3 tests
+test positional_bindings_are_scalar_only_and_fingerprinted ... ok
+test sql_crud_order_filters_and_replay ... ok
+test sql_errors_leave_bytes_unchanged_and_limit_atomicity ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/sql_b17.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/a36fe88c8aa1af31/out/sql_b17-a36fe88c8aa1af31)
+
+running 1 test
+test aggregates_groups_and_plan_are_readonly ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/sql_b18.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/e94b2bb3e852297b/out/sql_b18-e94b2bb3e852297b)
+
+running 1 test
+test joins_nulls_multiplicity_filter_sort_and_budget ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/sql_b19.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/56e02d80ee533a12/out/sql_b19-56e02d80ee533a12)
+
+running 2 tests
+test distinct_and_having ... ok
+test durable_definition_cached_lookup_invalidation_and_reopen ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/sql_b20.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/b273695ea9449d21/out/sql_b20-b273695ea9449d21)
+
+running 2 tests
+test foreign_key_typed_writes_and_bound_transaction ... ok
+test foreign_keys_and_atomic_transactions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/sql_b23.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/f6c2821506492533/out/sql_b23-f6c2821506492533)
+
+running 2 tests
+test sequential_fk_final_state_and_rejection ... ok
+test sequential_reads_coalesce_and_replay ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/sql_b26.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/4a2f08bf1700e3c5/out/sql_b26-4a2f08bf1700e3c5)
+
+running 1 test
+test multipage_scan_index_and_reopen_agree ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.75s
+
+     Running tests/sql_b27.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/d0351f28ad0c898e/out/sql_b27-d0351f28ad0c898e)
+
+running 1 test
+test scalar_json_dispatch_matches_previous_untagged_decoder ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/sql_b28_ordered.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/b25e44b1f1d8dc40/out/sql_b28_ordered-b25e44b1f1d8dc40)
+
+running 1 test
+test ordered_range_matches_full_scan_and_preserves_writes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.34s
+
+     Running tests/table_b16a.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/04d08c1e9ea3f17d/out/table_b16a-04d08c1e9ea3f17d)
+
+running 2 tests
+test atomic_cross_table_batch_no_partial_writes ... ok
+test typed_schema_rows_cas_tombstones_and_scan ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/tree_b25.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/6181e71c65bc8e5b/out/tree_b25-6181e71c65bc8e5b)
+
+running 2 tests
+test capacity_failure_does_not_split_partially ... ok
+test splits_ranges_updates_and_reopen ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.91s
+
+     Running unittests examples/b28_ordered.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/8bd1a967c7c5904d/out/b28_ordered-8bd1a967c7c5904d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
