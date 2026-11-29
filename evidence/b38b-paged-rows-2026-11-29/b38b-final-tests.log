@@ -1,0 +1,12 @@
+   Compiling sedravasql-native-engine v0.0.2 (/var/www/popizdim_tf7_usr/data/.sedrava-dev/b38b-work/native-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.02s
+     Running unittests examples/b38b_rows.rs (/var/www/popizdim_tf7_usr/data/.sedrava-sqlite-a5.auiH6QDN/sedravasql/target/debug/build/sedravasql-native-engine/aa4d4b663b8c5b38/out/b38b_rows-aa4d4b663b8c5b38)
+
+running 5 tests
+test tests::native_log_row_parity ... ok
+test tests::recomputed_hash_does_not_bypass_structure ... ok
+test tests::refuses_bad_build_and_preserves_empty ... ok
+test tests::exact_rows_and_bounds ... ok
+test tests::tree_coverage_and_cross_page_ranges ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.06s

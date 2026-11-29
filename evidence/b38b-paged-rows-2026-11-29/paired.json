@@ -1,0 +1,383 @@
+{
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "cpu_count": 2,
+  "loadavg_end": [
+    1.3759765625,
+    0.97900390625,
+    0.57666015625
+  ],
+  "binary_sha256": {
+    "flat": "87fa813cd911c53922b0685faaf5c2f3a6d07cd50f15d98bbb4e0db173bc32a6",
+    "paged": "4a39cfd0fd03f5ec591ef6d4cd506f226dc895362ab5bce3fb3c188e03c9332e"
+  },
+  "warm_cache_possible": true,
+  "results": [
+    {
+      "rows": 100000,
+      "payload_bytes": 768,
+      "flat": {
+        "build": {
+          "output": "build count=100000 bytes=106681920 elapsed_ms=1810.955",
+          "peak_rss_kib": 11648,
+          "count": 100000,
+          "bytes": 106681920,
+          "elapsed_ms": 1810.955
+        },
+        "sha256": "1565ee7c9d3a2e739993519a2430738510fe32d70f7f58e5a973a445797491a3",
+        "reads": [
+          {
+            "output": "read count=100000 bytes=106681920 open_ms=1284.635 point_median_us=167.331 point_p95_us=214.563 slots_read=18408 logical_bytes_read=7256256 queries=1026",
+            "peak_rss_kib": 11776,
+            "count": 100000,
+            "bytes": 106681920,
+            "open_ms": 1284.635,
+            "point_median_us": 167.331,
+            "point_p95_us": 214.563,
+            "slots_read": 18408,
+            "logical_bytes_read": 7256256,
+            "queries": 1026
+          },
+          {
+            "output": "read count=100000 bytes=106681920 open_ms=1161.805 point_median_us=169.218 point_p95_us=251.733 slots_read=18408 logical_bytes_read=7256256 queries=1026",
+            "peak_rss_kib": 11776,
+            "count": 100000,
+            "bytes": 106681920,
+            "open_ms": 1161.805,
+            "point_median_us": 169.218,
+            "point_p95_us": 251.733,
+            "slots_read": 18408,
+            "logical_bytes_read": 7256256,
+            "queries": 1026
+          },
+          {
+            "output": "read count=100000 bytes=106681920 open_ms=1233.355 point_median_us=148.948 point_p95_us=203.893 slots_read=18408 logical_bytes_read=7256256 queries=1026",
+            "peak_rss_kib": 11648,
+            "count": 100000,
+            "bytes": 106681920,
+            "open_ms": 1233.355,
+            "point_median_us": 148.948,
+            "point_p95_us": 203.893,
+            "slots_read": 18408,
+            "logical_bytes_read": 7256256,
+            "queries": 1026
+          }
+        ],
+        "median": {
+          "peak_rss_kib": 11776,
+          "open_ms": 1233.355,
+          "point_median_us": 167.331,
+          "point_p95_us": 214.563,
+          "logical_bytes_read": 7256256,
+          "slots_read": 18408
+        }
+      },
+      "paged": {
+        "build": {
+          "output": "build count=100000 bytes=79924992 elapsed_ms=1370.733",
+          "peak_rss_kib": 11776,
+          "count": 100000,
+          "bytes": 79924992,
+          "elapsed_ms": 1370.733
+        },
+        "sha256": "c306047600d07ccc8b16e3db8ffe959c660c6750aae5586ef33ed197fb96f45e",
+        "reads": [
+          {
+            "output": "read count=100000 bytes=79924992 open_ms=1134.539 point_median_us=178.803 point_p95_us=281.958 pages_read=1581 cache_hits=2527 index_pages=1865 logical_bytes_read=7399680 queries=1026",
+            "peak_rss_kib": 11776,
+            "count": 100000,
+            "bytes": 79924992,
+            "open_ms": 1134.539,
+            "point_median_us": 178.803,
+            "point_p95_us": 281.958,
+            "pages_read": 1581,
+            "cache_hits": 2527,
+            "index_pages": 1865,
+            "logical_bytes_read": 7399680,
+            "queries": 1026
+          },
+          {
+            "output": "read count=100000 bytes=79924992 open_ms=1012.139 point_median_us=139.890 point_p95_us=277.659 pages_read=1581 cache_hits=2527 index_pages=1865 logical_bytes_read=7399680 queries=1026",
+            "peak_rss_kib": 11776,
+            "count": 100000,
+            "bytes": 79924992,
+            "open_ms": 1012.139,
+            "point_median_us": 139.89,
+            "point_p95_us": 277.659,
+            "pages_read": 1581,
+            "cache_hits": 2527,
+            "index_pages": 1865,
+            "logical_bytes_read": 7399680,
+            "queries": 1026
+          },
+          {
+            "output": "read count=100000 bytes=79924992 open_ms=1130.051 point_median_us=177.773 point_p95_us=291.415 pages_read=1581 cache_hits=2527 index_pages=1865 logical_bytes_read=7399680 queries=1026",
+            "peak_rss_kib": 11648,
+            "count": 100000,
+            "bytes": 79924992,
+            "open_ms": 1130.051,
+            "point_median_us": 177.773,
+            "point_p95_us": 291.415,
+            "pages_read": 1581,
+            "cache_hits": 2527,
+            "index_pages": 1865,
+            "logical_bytes_read": 7399680,
+            "queries": 1026
+          }
+        ],
+        "median": {
+          "peak_rss_kib": 11776,
+          "open_ms": 1130.051,
+          "point_median_us": 177.773,
+          "point_p95_us": 281.958,
+          "logical_bytes_read": 7399680,
+          "pages_read": 1581
+        }
+      }
+    },
+    {
+      "rows": 1000000,
+      "payload_bytes": 768,
+      "flat": {
+        "build": {
+          "output": "build count=1000000 bytes=1066823232 elapsed_ms=14024.909",
+          "peak_rss_kib": 11648,
+          "count": 1000000,
+          "bytes": 1066823232,
+          "elapsed_ms": 14024.909
+        },
+        "sha256": "02af442c80ab86da3df68775954fbdb30d3b559f2a783673181c9f7158f19d93",
+        "reads": [
+          {
+            "output": "read count=1000000 bytes=1066823232 open_ms=12620.903 point_median_us=208.988 point_p95_us=281.999 slots_read=21756 logical_bytes_read=8413344 queries=1026",
+            "peak_rss_kib": 11776,
+            "count": 1000000,
+            "bytes": 1066823232,
+            "open_ms": 12620.903,
+            "point_median_us": 208.988,
+            "point_p95_us": 281.999,
+            "slots_read": 21756,
+            "logical_bytes_read": 8413344,
+            "queries": 1026
+          },
+          {
+            "output": "read count=1000000 bytes=1066823232 open_ms=13561.947 point_median_us=174.513 point_p95_us=245.119 slots_read=21756 logical_bytes_read=8413344 queries=1026",
+            "peak_rss_kib": 11776,
+            "count": 1000000,
+            "bytes": 1066823232,
+            "open_ms": 13561.947,
+            "point_median_us": 174.513,
+            "point_p95_us": 245.119,
+            "slots_read": 21756,
+            "logical_bytes_read": 8413344,
+            "queries": 1026
+          },
+          {
+            "output": "read count=1000000 bytes=1066823232 open_ms=11944.951 point_median_us=186.617 point_p95_us=243.017 slots_read=21756 logical_bytes_read=8413344 queries=1026",
+            "peak_rss_kib": 11648,
+            "count": 1000000,
+            "bytes": 1066823232,
+            "open_ms": 11944.951,
+            "point_median_us": 186.617,
+            "point_p95_us": 243.017,
+            "slots_read": 21756,
+            "logical_bytes_read": 8413344,
+            "queries": 1026
+          }
+        ],
+        "median": {
+          "peak_rss_kib": 11776,
+          "open_ms": 12620.903,
+          "point_median_us": 186.617,
+          "point_p95_us": 245.119,
+          "logical_bytes_read": 8413344,
+          "slots_read": 21756
+        }
+      },
+      "paged": {
+        "build": {
+          "output": "build count=1000000 bytes=799160320 elapsed_ms=14144.549",
+          "peak_rss_kib": 11648,
+          "count": 1000000,
+          "bytes": 799160320,
+          "elapsed_ms": 14144.549
+        },
+        "sha256": "e713306d491874cfb805fa26c178baf70b55e49b81d41d12020b162c81d3195c",
+        "reads": [
+          {
+            "output": "read count=1000000 bytes=799160320 open_ms=11685.679 point_median_us=232.990 point_p95_us=290.149 pages_read=2057 cache_hits=2051 index_pages=18636 logical_bytes_read=9354752 queries=1026",
+            "peak_rss_kib": 11648,
+            "count": 1000000,
+            "bytes": 799160320,
+            "open_ms": 11685.679,
+            "point_median_us": 232.99,
+            "point_p95_us": 290.149,
+            "pages_read": 2057,
+            "cache_hits": 2051,
+            "index_pages": 18636,
+            "logical_bytes_read": 9354752,
+            "queries": 1026
+          },
+          {
+            "output": "read count=1000000 bytes=799160320 open_ms=11245.598 point_median_us=245.716 point_p95_us=412.610 pages_read=2057 cache_hits=2051 index_pages=18636 logical_bytes_read=9354752 queries=1026",
+            "peak_rss_kib": 11776,
+            "count": 1000000,
+            "bytes": 799160320,
+            "open_ms": 11245.598,
+            "point_median_us": 245.716,
+            "point_p95_us": 412.61,
+            "pages_read": 2057,
+            "cache_hits": 2051,
+            "index_pages": 18636,
+            "logical_bytes_read": 9354752,
+            "queries": 1026
+          },
+          {
+            "output": "read count=1000000 bytes=799160320 open_ms=11051.856 point_median_us=228.411 point_p95_us=308.550 pages_read=2057 cache_hits=2051 index_pages=18636 logical_bytes_read=9354752 queries=1026",
+            "peak_rss_kib": 11648,
+            "count": 1000000,
+            "bytes": 799160320,
+            "open_ms": 11051.856,
+            "point_median_us": 228.411,
+            "point_p95_us": 308.55,
+            "pages_read": 2057,
+            "cache_hits": 2051,
+            "index_pages": 18636,
+            "logical_bytes_read": 9354752,
+            "queries": 1026
+          }
+        ],
+        "median": {
+          "peak_rss_kib": 11648,
+          "open_ms": 11245.598,
+          "point_median_us": 232.99,
+          "point_p95_us": 308.55,
+          "logical_bytes_read": 9354752,
+          "pages_read": 2057
+        }
+      }
+    },
+    {
+      "rows": 1000000,
+      "payload_bytes": 1024,
+      "flat": {
+        "build": {
+          "output": "build count=1000000 bytes=1307764288 elapsed_ms=17463.143",
+          "peak_rss_kib": 11648,
+          "count": 1000000,
+          "bytes": 1307764288,
+          "elapsed_ms": 17463.143
+        },
+        "sha256": "4e960e71c4d9f06164eac2142f6295cb1e63651cf7a450306a55d4beca4dae14",
+        "reads": [
+          {
+            "output": "read count=1000000 bytes=1307764288 open_ms=15643.856 point_median_us=200.136 point_p95_us=273.007 slots_read=21756 logical_bytes_read=8723104 queries=1026",
+            "peak_rss_kib": 11648,
+            "count": 1000000,
+            "bytes": 1307764288,
+            "open_ms": 15643.856,
+            "point_median_us": 200.136,
+            "point_p95_us": 273.007,
+            "slots_read": 21756,
+            "logical_bytes_read": 8723104,
+            "queries": 1026
+          },
+          {
+            "output": "read count=1000000 bytes=1307764288 open_ms=15070.131 point_median_us=221.120 point_p95_us=303.633 slots_read=21756 logical_bytes_read=8723104 queries=1026",
+            "peak_rss_kib": 11648,
+            "count": 1000000,
+            "bytes": 1307764288,
+            "open_ms": 15070.131,
+            "point_median_us": 221.12,
+            "point_p95_us": 303.633,
+            "slots_read": 21756,
+            "logical_bytes_read": 8723104,
+            "queries": 1026
+          },
+          {
+            "output": "read count=1000000 bytes=1307764288 open_ms=14867.659 point_median_us=234.149 point_p95_us=346.061 slots_read=21756 logical_bytes_read=8723104 queries=1026",
+            "peak_rss_kib": 11648,
+            "count": 1000000,
+            "bytes": 1307764288,
+            "open_ms": 14867.659,
+            "point_median_us": 234.149,
+            "point_p95_us": 346.061,
+            "slots_read": 21756,
+            "logical_bytes_read": 8723104,
+            "queries": 1026
+          }
+        ],
+        "median": {
+          "peak_rss_kib": 11648,
+          "open_ms": 15070.131,
+          "point_median_us": 221.12,
+          "point_p95_us": 303.633,
+          "logical_bytes_read": 8723104,
+          "slots_read": 21756
+        }
+      },
+      "paged": {
+        "build": {
+          "output": "build count=1000000 bytes=1040101376 elapsed_ms=15702.931",
+          "peak_rss_kib": 11648,
+          "count": 1000000,
+          "bytes": 1040101376,
+          "elapsed_ms": 15702.931
+        },
+        "sha256": "5bfdf94fc05dca5ee2135d4718b2f7e3640197a23c9a0028cbbd0f9d6cbb196c",
+        "reads": [
+          {
+            "output": "read count=1000000 bytes=1040101376 open_ms=12423.844 point_median_us=213.276 point_p95_us=261.250 pages_read=2057 cache_hits=2051 index_pages=18636 logical_bytes_read=9664512 queries=1026",
+            "peak_rss_kib": 11648,
+            "count": 1000000,
+            "bytes": 1040101376,
+            "open_ms": 12423.844,
+            "point_median_us": 213.276,
+            "point_p95_us": 261.25,
+            "pages_read": 2057,
+            "cache_hits": 2051,
+            "index_pages": 18636,
+            "logical_bytes_read": 9664512,
+            "queries": 1026
+          },
+          {
+            "output": "read count=1000000 bytes=1040101376 open_ms=13273.040 point_median_us=234.192 point_p95_us=327.924 pages_read=2057 cache_hits=2051 index_pages=18636 logical_bytes_read=9664512 queries=1026",
+            "peak_rss_kib": 11776,
+            "count": 1000000,
+            "bytes": 1040101376,
+            "open_ms": 13273.04,
+            "point_median_us": 234.192,
+            "point_p95_us": 327.924,
+            "pages_read": 2057,
+            "cache_hits": 2051,
+            "index_pages": 18636,
+            "logical_bytes_read": 9664512,
+            "queries": 1026
+          },
+          {
+            "output": "read count=1000000 bytes=1040101376 open_ms=13264.821 point_median_us=202.832 point_p95_us=274.971 pages_read=2057 cache_hits=2051 index_pages=18636 logical_bytes_read=9664512 queries=1026",
+            "peak_rss_kib": 11648,
+            "count": 1000000,
+            "bytes": 1040101376,
+            "open_ms": 13264.821,
+            "point_median_us": 202.832,
+            "point_p95_us": 274.971,
+            "pages_read": 2057,
+            "cache_hits": 2051,
+            "index_pages": 18636,
+            "logical_bytes_read": 9664512,
+            "queries": 1026
+          }
+        ],
+        "median": {
+          "peak_rss_kib": 11648,
+          "open_ms": 13264.821,
+          "point_median_us": 213.276,
+          "point_p95_us": 274.971,
+          "logical_bytes_read": 9664512,
+          "pages_read": 2057
+        }
+      }
+    }
+  ],
+  "repeat_build_1000_identical": true
+}

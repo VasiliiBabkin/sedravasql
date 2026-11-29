@@ -1,0 +1,51 @@
+{
+  "criteria": "compactness, userspace index reads, bounded RSS, exact query results",
+  "results": [
+    {
+      "rows": 100000,
+      "value_bytes": 768,
+      "file_reduction_pct": 25.081033412222055,
+      "index_read_reduction_factor": 11.643263757115749,
+      "index_bytes_flat": 34400000,
+      "index_bytes_paged": 7639040,
+      "point_latency_change_pct": 6.240326060323564,
+      "logical_bytes_change_pct": 1.9765565051729217,
+      "open_latency_change_pct": -8.37585285663901,
+      "rss_all_under_64_mib": true,
+      "file_smaller": true,
+      "fewer_index_reads": true
+    },
+    {
+      "rows": 1000000,
+      "value_bytes": 768,
+      "file_reduction_pct": 25.08971533158363,
+      "index_read_reduction_factor": 10.57656781720953,
+      "index_bytes_flat": 344000000,
+      "index_bytes_paged": 76333056,
+      "point_latency_change_pct": 24.849290257586397,
+      "logical_bytes_change_pct": 11.189462834278508,
+      "open_latency_change_pct": -10.897041202202406,
+      "rss_all_under_64_mib": true,
+      "file_smaller": true,
+      "fewer_index_reads": true
+    },
+    {
+      "rows": 1000000,
+      "value_bytes": 1024,
+      "file_reduction_pct": 20.467213736914648,
+      "index_read_reduction_factor": 10.57656781720953,
+      "index_bytes_flat": 344000000,
+      "index_bytes_paged": 76333056,
+      "point_latency_change_pct": -3.547395079594784,
+      "logical_bytes_change_pct": 10.792121703467018,
+      "open_latency_change_pct": -11.979391552734342,
+      "rss_all_under_64_mib": true,
+      "file_smaller": true,
+      "fewer_index_reads": true
+    }
+  ],
+  "research_gate": "GO",
+  "speed_gate": "not established",
+  "writable_backend_gate": "NO-GO",
+  "release_gate": "NO-GO"
+}
