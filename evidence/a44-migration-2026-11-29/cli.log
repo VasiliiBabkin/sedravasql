@@ -1,0 +1,1 @@
+PASS A44 SQL CLI: normal cleanup; three process fault points; source bytes unchanged; scratch 0700/0600; explicit stale-lock cleanup in synthetic test; projected equals applied

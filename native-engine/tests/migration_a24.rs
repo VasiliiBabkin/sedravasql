@@ -280,3 +280,65 @@ fn rehearsal_validates_all_steps_without_source_writes() {
         4
     );
 }
+
+#[cfg(debug_assertions)]
+#[test]
+fn rehearsal_process_faults_preserve_source_and_use_private_scratch() {
+    let dir = tempdir().unwrap();
+    fs::set_permissions(dir.path(), fs::Permissions::from_mode(0o700)).unwrap();
+    let path = dir.path().join("db");
+    let plan_path = dir.path().join("plan.json");
+    let scratch = dir.path().join("scratch");
+    fs::create_dir(&scratch).unwrap();
+    fs::set_permissions(&scratch, fs::Permissions::from_mode(0o700)).unwrap();
+    fs::write(&plan_path, serde_json::to_vec(&plan(&[PARENT])).unwrap()).unwrap();
+    drop(NativeLog::create(&path).unwrap());
+    let before = fs::read(&path).unwrap();
+    let bin = env!("CARGO_BIN_EXE_sedravasql-native-preview");
+    for point in ["after_length", "after_payload", "after_sync"] {
+        let output = std::process::Command::new(bin)
+            .arg("migration-check")
+            .arg(&path)
+            .arg(&plan_path)
+            .env("TMPDIR", &scratch)
+            .env("SEDRAVASQL_NATIVE_TEST_FAULT", point)
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(86));
+        assert_eq!(fs::read(&path).unwrap(), before);
+        let copies: Vec<_> = fs::read_dir(&scratch)
+            .unwrap()
+            .map(|e| e.unwrap().path())
+            .collect();
+        assert_eq!(copies.len(), 1);
+        assert_eq!(
+            fs::metadata(&copies[0]).unwrap().permissions().mode() & 0o777,
+            0o700
+        );
+        assert_eq!(
+            fs::metadata(copies[0].join("rehearsal.log"))
+                .unwrap()
+                .permissions()
+                .mode()
+                & 0o777,
+            0o600
+        );
+        fs::remove_dir_all(&copies[0]).unwrap();
+        // Only this disposable DB: subprocess exited, so remove its stale lock.
+        let locks: Vec<_> = fs::read_dir(dir.path())
+            .unwrap()
+            .map(|e| e.unwrap().path())
+            .filter(|p| p.extension().is_some_and(|e| e == "lock"))
+            .collect();
+        assert_eq!(locks.len(), 1);
+        fs::remove_file(&locks[0]).unwrap();
+        let mut db = NativeLog::open(&path).unwrap();
+        assert_eq!(
+            migration::status(&db, &plan(&[PARENT]))
+                .unwrap()
+                .current_version,
+            0
+        );
+        db.verify().unwrap();
+    }
+}

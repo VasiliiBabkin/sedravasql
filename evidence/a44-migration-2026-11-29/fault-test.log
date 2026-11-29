@@ -1,0 +1,16 @@
+    Blocking waiting for file lock on build directory
+   Compiling sedravasql-native-engine v0.0.2 (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql/native-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.95s
+     Running tests/migration_a24.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/eb56b533f914dff4/out/migration_a24-eb56b533f914dff4)
+
+running 8 tests
+test lost_response_after_sync_is_recoverable ... ok
+test manifest_read_is_bounded_and_strict ... ok
+test applies_and_reopens_without_rewriting ... ok
+test prechecks_entire_plan_and_refuses_capacity_and_drift ... ok
+test refusal_is_atomic_per_version_and_repair_is_resumable ... ok
+test rehearsal_process_faults_preserve_source_and_use_private_scratch ... ok
+test unmanaged_catalog_is_not_silently_adopted ... ok
+test rehearsal_validates_all_steps_without_source_writes ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
