@@ -1,0 +1,1 @@
+PASS 35 actual SIGKILL cases; 7 barriers; concurrent lock refusal; exact retry; 3 corruption refusals; rehashed mixed generation refusal; missing head refusal; retained bytes [4361, 13065, 22396]

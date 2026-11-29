@@ -1,0 +1,10 @@
+   Compiling sedravasql-native-engine v0.0.2 (/var/www/popizdim_tf7_usr/data/.sedrava-dev/b39a-work/native-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.96s
+     Running unittests examples/b39a_publication.rs (/var/www/popizdim_tf7_usr/data/.sedrava-sqlite-a5.auiH6QDN/sedravasql/target/debug/build/sedravasql-native-engine/0add620812391987/out/b39a_publication-0add620812391987)
+
+running 3 tests
+test tests::io_failure_poisons_handle_and_retry_resolves ... ok
+test tests::portable_model_and_native_parity ... ok
+test tests::budget_replay_and_tombstone ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.39s

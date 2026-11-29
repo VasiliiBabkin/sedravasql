@@ -710,6 +710,10 @@ impl Reader {
     pub fn cache_hits(&self) -> u64 {
         self.hits
     }
+    #[allow(dead_code)] // used by the B39a research example
+    pub fn row_count(&self) -> u64 {
+        self.h.rows
+    }
     pub fn pages(&self) -> u32 {
         self.h.pages()
     }

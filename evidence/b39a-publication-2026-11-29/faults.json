@@ -1,0 +1,304 @@
+{
+  "cuts": [
+    "directory",
+    "rows",
+    "history",
+    "generation_sync",
+    "head_sync",
+    "rename",
+    "published"
+  ],
+  "trials": [
+    {
+      "stage": "directory",
+      "trial": 0,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "directory",
+      "trial": 1,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "directory",
+      "trial": 2,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "directory",
+      "trial": 3,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "directory",
+      "trial": 4,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "rows",
+      "trial": 0,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "rows",
+      "trial": 1,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "rows",
+      "trial": 2,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "rows",
+      "trial": 3,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "rows",
+      "trial": 4,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "history",
+      "trial": 0,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "history",
+      "trial": 1,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "history",
+      "trial": 2,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "history",
+      "trial": 3,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "history",
+      "trial": 4,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "generation_sync",
+      "trial": 0,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "generation_sync",
+      "trial": 1,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "generation_sync",
+      "trial": 2,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "generation_sync",
+      "trial": 3,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "generation_sync",
+      "trial": 4,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "head_sync",
+      "trial": 0,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "head_sync",
+      "trial": 1,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "head_sync",
+      "trial": 2,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "head_sync",
+      "trial": 3,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "head_sync",
+      "trial": 4,
+      "observed_sequence": 1,
+      "retry_replayed": false,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "rename",
+      "trial": 0,
+      "observed_sequence": 2,
+      "retry_replayed": true,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "rename",
+      "trial": 1,
+      "observed_sequence": 2,
+      "retry_replayed": true,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "rename",
+      "trial": 2,
+      "observed_sequence": 2,
+      "retry_replayed": true,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "rename",
+      "trial": 3,
+      "observed_sequence": 2,
+      "retry_replayed": true,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "rename",
+      "trial": 4,
+      "observed_sequence": 2,
+      "retry_replayed": true,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "published",
+      "trial": 0,
+      "observed_sequence": 2,
+      "retry_replayed": true,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "published",
+      "trial": 1,
+      "observed_sequence": 2,
+      "retry_replayed": true,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "published",
+      "trial": 2,
+      "observed_sequence": 2,
+      "retry_replayed": true,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "published",
+      "trial": 3,
+      "observed_sequence": 2,
+      "retry_replayed": true,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    },
+    {
+      "stage": "published",
+      "trial": 4,
+      "observed_sequence": 2,
+      "retry_replayed": true,
+      "lock_denied": true,
+      "same_state_and_receipt": true
+    }
+  ],
+  "actual_sigkill_cases": 35,
+  "corruption_refusals": 3,
+  "mixed_generation_rehashed_refused": true,
+  "missing_head_refused": true,
+  "retained_file_bytes": [
+    4361,
+    13065,
+    22396
+  ],
+  "binary_sha256": "7c4d7f7086b54a3c4945f5dbec9e3ad200b4684019f452f129464f74164d75f3",
+  "scope": "process death; no physical power-loss or filesystem-fault simulation"
+}
