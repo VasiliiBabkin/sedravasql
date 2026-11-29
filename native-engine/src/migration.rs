@@ -215,3 +215,69 @@ pub fn apply(db: &mut NativeLog, plan: &Plan) -> Result<Report> {
     }
     status(db, plan)
 }
+
+/// Result of a rehearsal, not a commit or reservation of a future migration.
+#[derive(Debug, Serialize)]
+pub struct Preflight {
+    pub before: Report,
+    pub projected: Report,
+}
+
+/// Rehearse the exact migration on a private disposable copy while the source
+/// remains exclusively locked. No source frame is written. A successful check
+/// cannot guarantee subsequent I/O success or reserve future capacity.
+/// A process crash can leave a private scratch directory in the system temp area.
+#[cfg(unix)]
+pub fn preflight(db: &mut NativeLog, plan: &Plan) -> Result<Preflight> {
+    use std::io::{Read, Seek, SeekFrom};
+    use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+    db.verify()?;
+    let before = status(db, plan)?;
+    let dir = tempfile::Builder::new()
+        .prefix("sedravasql-migration-")
+        .permissions(std::fs::Permissions::from_mode(0o700))
+        .tempdir()?;
+    let path = dir.path().join("rehearsal.log");
+    let mut output = std::fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&path)?;
+    let copied = (|| -> Result<u64> {
+        db.file.seek(SeekFrom::Start(0))?;
+        Ok(std::io::copy(
+            &mut (&mut db.file).take(db.log_bytes),
+            &mut output,
+        )?)
+    })();
+    if let Err(error) = db.file.seek(SeekFrom::Start(db.log_bytes)) {
+        db.poisoned = true;
+        return Err(error.into());
+    }
+    if copied? != db.log_bytes {
+        return Err(Error::Conflict(
+            "migration: source length changed during rehearsal".into(),
+        ));
+    }
+    drop(output);
+    let mut scratch = NativeLog::open(&path)?;
+    if scratch.state.hash != db.state.hash || scratch.sequence() != db.sequence() {
+        return Err(Error::Conflict(
+            "migration: source changed during rehearsal".into(),
+        ));
+    }
+    scratch.set_limits(db.limits)?;
+    let projected = apply(&mut scratch, plan)?;
+    scratch.verify()?;
+    db.verify()?;
+    drop(scratch);
+    dir.close()?;
+    Ok(Preflight { before, projected })
+}
+
+#[cfg(not(unix))]
+pub fn preflight(_db: &mut NativeLog, _plan: &Plan) -> Result<Preflight> {
+    Err(Error::Unsupported(
+        "migration rehearsal requires Unix preview".into(),
+    ))
+}

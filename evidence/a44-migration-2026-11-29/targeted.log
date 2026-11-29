@@ -1,0 +1,48 @@
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling generic-array v0.14.7
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling unicode-ident v1.0.27
+   Compiling cfg-if v1.0.5
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling getrandom v0.4.3
+   Compiling crc32fast v1.5.5
+   Compiling rustix v1.1.6
+   Compiling syn v3.0.10
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling serde_json v1.0.154
+   Compiling simd-adler32 v0.3.10
+   Compiling linux-raw-sys v0.12.1
+   Compiling adler2 v2.0.1
+   Compiling bitflags v2.13.2
+   Compiling serde v1.0.229
+   Compiling miniz_oxide v0.9.1
+   Compiling digest v0.10.7
+   Compiling serde_derive v1.0.229
+   Compiling once_cell v1.21.4
+   Compiling memchr v2.8.3
+   Compiling fastrand v2.5.0
+   Compiling cpufeatures v0.2.17
+   Compiling itoa v1.0.19
+   Compiling sha2 v0.10.9
+   Compiling tempfile v3.27.0
+   Compiling flate2 v1.1.11
+   Compiling sedravasql-native-engine v0.0.2 (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql/native-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 38.09s
+     Running tests/migration_a24.rs (/var/www/popizdim_tf7_usr/data/.sedrava-dev/a44-sql-target/debug/build/sedravasql-native-engine/eb56b533f914dff4/out/migration_a24-eb56b533f914dff4)
+
+running 7 tests
+test lost_response_after_sync_is_recoverable ... ok
+test manifest_read_is_bounded_and_strict ... ok
+test prechecks_entire_plan_and_refuses_capacity_and_drift ... ok
+test applies_and_reopens_without_rewriting ... ok
+test refusal_is_atomic_per_version_and_repair_is_resumable ... ok
+test unmanaged_catalog_is_not_silently_adopted ... ok
+test rehearsal_validates_all_steps_without_source_writes ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+

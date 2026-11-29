@@ -230,3 +230,53 @@ fn manifest_read_is_bounded_and_strict() {
     assert!(Plan::parse(br#"{"version":1,"version":1,"steps":[]}"#).is_err());
     assert!(Plan::parse(br#"{"version":1,"steps":[],"unknown":true}"#).is_err());
 }
+
+#[test]
+fn rehearsal_validates_all_steps_without_source_writes() {
+    let dir = tempdir().unwrap();
+    fs::set_permissions(dir.path(), fs::Permissions::from_mode(0o700)).unwrap();
+    let path = dir.path().join("db");
+    let mut db = NativeLog::create(&path).unwrap();
+    let initial = plan(&[PARENT, CHILD]);
+    migration::apply(&mut db, &initial).unwrap();
+    sql::execute(
+        &mut db,
+        "INSERT INTO Orders (id,product_id,amount) VALUES ('o','p',20)",
+        Some("orphan-order-001"),
+    )
+    .unwrap();
+    let target = plan(&[PARENT, CHILD, INDEX, FK]);
+    let before = fs::read(&path).unwrap();
+    assert!(migration::preflight(&mut db, &target).is_err());
+    assert_eq!(fs::read(&path).unwrap(), before);
+    assert_eq!(migration::status(&db, &target).unwrap().pending, vec![3, 4]);
+    sql::execute(
+        &mut db,
+        "INSERT INTO Products (id,title,price) VALUES ('p','Tea',10)",
+        Some("fix-parent-001"),
+    )
+    .unwrap();
+    let before = fs::read(&path).unwrap();
+    db.set_limits(NativeLimits {
+        max_bytes: 64 * 1024 * 1024,
+        max_transactions: db.sequence() + 1,
+    })
+    .unwrap();
+    assert!(migration::preflight(&mut db, &target).is_err());
+    assert_eq!(fs::read(&path).unwrap(), before);
+    db.set_limits(NativeLimits::default()).unwrap();
+    let checked = migration::preflight(&mut db, &target).unwrap();
+    assert_eq!(checked.before.current_version, 2);
+    assert_eq!(checked.projected.current_version, 4);
+    assert_eq!(fs::read(&path).unwrap(), before);
+    let done = migration::apply(&mut db, &target).unwrap();
+    assert_eq!(done.applied, checked.projected.applied);
+    db.verify().unwrap();
+    drop(db);
+    assert_eq!(
+        migration::status(&NativeLog::open(&path).unwrap(), &target)
+            .unwrap()
+            .current_version,
+        4
+    );
+}
