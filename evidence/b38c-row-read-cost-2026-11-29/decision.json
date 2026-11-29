@@ -1,0 +1,42 @@
+{
+  "selected_for_research": "pread256",
+  "results": [
+    {
+      "rows": 100000,
+      "payload_bytes": 768,
+      "median_latency_reduction_pct": 45.189608200428545,
+      "p95_change_pct": -48.235426417611215,
+      "logical_bytes_reduction_pct": 29.835668569451656,
+      "index_reads_reduction_pct": 34.09234661606578,
+      "rss_kib": 11648,
+      "all_rss_under_64_mib": true
+    },
+    {
+      "rows": 1000000,
+      "payload_bytes": 768,
+      "median_latency_reduction_pct": 53.66626665435859,
+      "p95_change_pct": -4.906191137545091,
+      "logical_bytes_reduction_pct": 33.67084450768978,
+      "index_reads_reduction_pct": 37.38454059309674,
+      "rss_kib": 11648,
+      "all_rss_under_64_mib": true
+    },
+    {
+      "rows": 1000000,
+      "payload_bytes": 1024,
+      "median_latency_reduction_pct": 48.93913426462281,
+      "p95_change_pct": 12.90852650041614,
+      "logical_bytes_reduction_pct": 32.59165077346895,
+      "index_reads_reduction_pct": 37.38454059309674,
+      "rss_kib": 11648,
+      "all_rss_under_64_mib": true
+    }
+  ],
+  "same_image_sha_before_after": true,
+  "deterministic_cross_binary_build_1000": true,
+  "research_gate": "GO",
+  "median_and_read_volume_gate": "GO on tested workloads",
+  "p95_gate": "mixed",
+  "writable_backend_gate": "NO-GO",
+  "release_gate": "NO-GO"
+}

@@ -1,0 +1,6 @@
+profile metadata_ns=13033456 node_io_decode_ns=134013628 payload_ns=12960003 point_total_ns=178523364
+read count=100000 bytes=79924992 open_ms=1121.834 point_median_us=164.502 point_p95_us=272.880 pages_read=1581 cache_hits=2527 index_pages=1865 logical_bytes_read=7399680 queries=1026
+profile metadata_ns=12629929 node_io_decode_ns=113737968 payload_ns=11497796 point_total_ns=154011845
+read count=100000 bytes=79924992 open_ms=1070.931 point_median_us=135.186 point_p95_us=250.322 pages_read=1581 cache_hits=2527 index_pages=1865 logical_bytes_read=7399680 queries=1026
+profile metadata_ns=16390764 node_io_decode_ns=145020635 payload_ns=14252459 point_total_ns=197271430
+read count=100000 bytes=79924992 open_ms=906.232 point_median_us=188.616 point_p95_us=305.461 pages_read=1581 cache_hits=2527 index_pages=1865 logical_bytes_read=7399680 queries=1026

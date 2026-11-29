@@ -6,9 +6,11 @@ use std::{
     collections::VecDeque,
     fs::{self, File, OpenOptions},
     io::{BufReader, BufWriter, Read, Seek, SeekFrom, Write},
+    os::unix::fs::FileExt,
     os::unix::fs::{MetadataExt, OpenOptionsExt, PermissionsExt},
     path::{Path, PathBuf},
     rc::Rc,
+    time::Instant,
 };
 const MAGIC: &[u8; 8] = b"SEDRROW2";
 const PAGE: usize = 4096;
@@ -17,6 +19,7 @@ const MAX_ROWS: u64 = 1_000_000;
 const MAX_FILE: u64 = 2 * 1024 * 1024 * 1024;
 const MAX_LEVELS: usize = 8;
 const CACHE: usize = 32;
+const MAX_CACHE: usize = 1024;
 const BUF: usize = 65536;
 type Key = (String, String);
 fn bad() -> Error {
@@ -252,12 +255,23 @@ fn take<'a>(a: &'a [u8], at: &mut usize, n: usize) -> Result<&'a [u8]> {
     *at += n;
     Ok(b)
 }
-fn read_node(file: &mut File, start: u64, i: u32, level: u8, payload_end: u64) -> Result<Node> {
-    file.seek(SeekFrom::Start(start + u64::from(i) * PAGE as u64))?;
+fn read_page(file: &mut File, start: u64, i: u32, positional: bool) -> Result<[u8; PAGE]> {
     let mut a = [0; PAGE];
-    file.read_exact(&mut a)?;
+    let offset = start + u64::from(i) * PAGE as u64;
+    if positional {
+        file.read_exact_at(&mut a, offset)?;
+    } else {
+        file.seek(SeekFrom::Start(offset))?;
+        file.read_exact(&mut a)?;
+    }
+    Ok(a)
+}
+fn read_node(file: &mut File, start: u64, i: u32, level: u8, payload_end: u64) -> Result<Node> {
+    decode_node(&read_page(file, start, i, false)?, i, level, payload_end)
+}
+fn decode_node(a: &[u8; PAGE], i: u32, level: u8, payload_end: u64) -> Result<Node> {
     if &a[..8] != MAGIC
-        || u32at(&a, 8) != i
+        || u32at(a, 8) != i
         || a[12] != level
         || a[13] != 0
         || hash(&a[..END]) != a[END..]
@@ -268,7 +282,7 @@ fn read_node(file: &mut File, start: u64, i: u32, level: u8, payload_end: u64) -
     if count == 0 || count > (END - 16) / 8 {
         return Err(bad());
     }
-    let mut entries: Vec<Entry> = Vec::new();
+    let mut entries: Vec<Entry> = Vec::with_capacity(count);
     let mut at = 16;
     for _ in 0..count {
         let lens = take(&a[..END], &mut at, 2)?;
@@ -330,7 +344,13 @@ fn read_row(e: &Entry, file: &mut impl Read) -> Result<NativeEntry> {
     };
     let mut b = vec![0; r.len];
     file.read_exact(&mut b)?;
-    if hash(&b) != r.digest || b.contains(&0) {
+    decode_row(e, b)
+}
+fn decode_row(e: &Entry, b: Vec<u8>) -> Result<NativeEntry> {
+    let Value::Row(r) = &e.value else {
+        return Err(bad());
+    };
+    if b.len() != r.len || hash(&b) != r.digest || b.contains(&0) {
         return Err(bad());
     }
     Ok(NativeEntry {
@@ -452,9 +472,25 @@ pub struct Reader {
     reads: u64,
     bytes: u64,
     hits: u64,
+    cache_limit: usize,
+    positional: bool,
+    profiling: bool,
+    profile: [u128; 4],
 }
 impl Reader {
     pub fn open(path: &Path) -> Result<Self> {
+        Self::open_config(path, CACHE, false, false)
+    }
+    pub fn open_config(
+        path: &Path,
+        cache_limit: usize,
+        positional: bool,
+        profiling: bool,
+    ) -> Result<Self> {
+        if !(1..=MAX_CACHE).contains(&cache_limit) {
+            return Err(cap());
+        }
+
         private_parent(path)?;
         let mut file = File::open(path)?;
         let meta = checked(path, &file)?;
@@ -530,11 +566,19 @@ impl Reader {
             reads: 0,
             bytes: 0,
             hits: 0,
+            cache_limit,
+            positional,
+            profiling,
+            profile: [0; 4],
         })
     }
-    fn unchanged(&self) -> Result<()> {
+    fn unchanged(&mut self) -> Result<()> {
+        let t = self.profiling.then(Instant::now);
         if identity(&checked(&self.path, &self.file)?) != identity(&self.meta) {
             return Err(bad());
+        }
+        if let Some(t) = t {
+            self.profile[0] += t.elapsed().as_nanos();
         }
         Ok(())
     }
@@ -546,27 +590,30 @@ impl Reader {
             self.hits += 1;
             return Ok(n);
         }
-        let n = Rc::new(read_node(
-            &mut self.file,
-            self.h.start,
-            i,
-            self.h.level(i)?,
-            self.h.start,
-        )?);
+        let t = self.profiling.then(Instant::now);
+        let page = read_page(&mut self.file, self.h.start, i, self.positional)?;
+        if let Some(t) = t {
+            self.profile[1] += t.elapsed().as_nanos();
+        }
+        let t = self.profiling.then(Instant::now);
+        let n = Rc::new(decode_node(&page, i, self.h.level(i)?, self.h.start)?);
+        if let Some(t) = t {
+            self.profile[2] += t.elapsed().as_nanos();
+        }
         self.reads += 1;
         self.bytes += PAGE as u64;
-        if self.cache.len() == CACHE {
+        if self.cache.len() == self.cache_limit {
             self.cache.pop_front();
         }
         self.cache.push_back((i, n.clone()));
         Ok(n)
     }
-    fn leaf(&mut self, ns: &str, key: &str) -> Result<u32> {
+    fn leaf(&mut self, ns: &str, key: &str) -> Result<(u32, Rc<Node>)> {
         let mut i = self.h.root();
         loop {
             let n = self.node(i)?;
             if self.h.level(i)? == 0 {
-                return Ok(i);
+                return Ok((i, n));
             }
             let j = n
                 .entries
@@ -582,9 +629,20 @@ impl Reader {
         let Value::Row(r) = &e.value else {
             return Err(bad());
         };
-        self.file.seek(SeekFrom::Start(r.offset))?;
+        let t = self.profiling.then(Instant::now);
         self.bytes += r.len as u64;
-        read_row(e, &mut self.file)
+        let result = if self.positional {
+            let mut b = vec![0; r.len];
+            self.file.read_exact_at(&mut b, r.offset)?;
+            decode_row(e, b)
+        } else {
+            self.file.seek(SeekFrom::Start(r.offset))?;
+            read_row(e, &mut self.file)
+        };
+        if let Some(t) = t {
+            self.profile[3] += t.elapsed().as_nanos();
+        }
+        result
     }
     pub fn get(&mut self, ns: &str, key: &str) -> Result<Option<NativeEntry>> {
         if !id(ns) || !id(key) {
@@ -594,8 +652,7 @@ impl Reader {
         let result = if self.h.rows == 0 {
             None
         } else {
-            let i = self.leaf(ns, key)?;
-            let n = self.node(i)?;
+            let (_, n) = self.leaf(ns, key)?;
             match n
                 .entries
                 .binary_search_by(|e| (e.key.0.as_str(), e.key.1.as_str()).cmp(&(ns, key)))
@@ -620,9 +677,13 @@ impl Reader {
         self.unchanged()?;
         let mut out = Vec::new();
         if self.h.rows > 0 && lo < hi {
-            let mut i = self.leaf(ns, lo)?;
+            let (mut i, first) = self.leaf(ns, lo)?;
+            let mut first = Some(first);
             while i < self.h.counts[0] && out.len() < limit {
-                let n = self.node(i)?;
+                let n = match first.take() {
+                    Some(n) => n,
+                    None => self.node(i)?,
+                };
                 for e in &n.entries {
                     let k = (e.key.0.as_str(), e.key.1.as_str());
                     if k < (ns, lo) {
@@ -639,6 +700,9 @@ impl Reader {
         }
         self.unchanged()?;
         Ok(out)
+    }
+    pub fn profile(&self) -> [u128; 4] {
+        self.profile
     }
     pub fn metrics(&self) -> (u64, u64) {
         (self.reads, self.bytes)

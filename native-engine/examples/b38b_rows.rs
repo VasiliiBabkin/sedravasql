@@ -36,7 +36,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             );
         }
         "read" => {
-            let mut reader = rows::Reader::open(p)?;
+            let cache = env::var("B38_CACHE")
+                .ok()
+                .map(|s| s.parse::<usize>())
+                .transpose()?;
+            let positional = env::var("B38_POSITIONAL").as_deref() == Ok("1");
+            let profiling = env::var("B38_PROFILE").as_deref() == Ok("1");
+            let mut reader = if cache.is_none() && !positional && !profiling {
+                rows::Reader::open(p)?
+            } else {
+                rows::Reader::open_config(p, cache.unwrap_or(32), positional, profiling)?
+            };
             let open = t.elapsed();
             let mut samples = Vec::new();
             for j in 0..1024u64 {
@@ -48,6 +58,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     Some(expected)
                 );
                 samples.push(t.elapsed().as_nanos());
+            }
+            if profiling {
+                let t = reader.profile();
+                eprintln!("profile metadata_ns={} page_io_ns={} page_decode_ns={} payload_ns={} point_total_ns={}",t[0],t[1],t[2],t[3],samples.iter().sum::<u128>());
             }
             assert!(reader.get("zz", "missing")?.is_none());
             let last = count.min(256);
@@ -317,6 +331,36 @@ mod tests {
             fs::set_permissions(&q, fs::Permissions::from_mode(0o600)).unwrap();
             assert!(rows::Reader::open(&q).is_err());
         }
+    }
+    #[test]
+    fn positional_and_cache_parity() {
+        let d = tempfile::tempdir().unwrap();
+        fs::set_permissions(d.path(), fs::Permissions::from_mode(0o700)).unwrap();
+        let p = d.path().join("rows");
+        let input = (0..5000).map(|i| synthetic(i, 113)).collect::<Vec<_>>();
+        rows::build(&p, input.len() as u64, input.clone()).unwrap();
+        assert!(rows::Reader::open_config(&p, 0, true, false).is_err());
+        assert!(rows::Reader::open_config(&p, 1025, true, false).is_err());
+        for cache in [1, 32, 256, 1024] {
+            let mut r = rows::Reader::open_config(&p, cache, true, true).unwrap();
+            for i in 0..1024 {
+                let e = &input[(i * 7919) % input.len()];
+                assert_eq!(r.get(&e.namespace, &e.key).unwrap(), Some(e.clone()));
+            }
+            assert_eq!(
+                r.range("table000", "k0000000049", "k0000000305", 256)
+                    .unwrap(),
+                input[49..305]
+            );
+            assert!(r.get("zzz", "missing").unwrap().is_none());
+        }
+        let mut r = rows::Reader::open_config(&p, 1024, true, false).unwrap();
+        let e = &input[1];
+        assert_eq!(r.get(&e.namespace, &e.key).unwrap(), Some(e.clone()));
+        let mut f = fs::OpenOptions::new().write(true).open(&p).unwrap();
+        f.seek(SeekFrom::Start(4096)).unwrap();
+        f.write_all(b"X").unwrap();
+        assert!(r.get(&e.namespace, &e.key).is_err());
     }
     #[test]
     fn refuses_bad_build_and_preserves_empty() {
